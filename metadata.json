@@ -1,0 +1,6 @@
+{
+  "name": "MyUltron Studio",
+  "description": "Интерактивная консоль, исходный код и руководство по установке голосового и текстового AI-ассистента MyUltron для Windows (Python 3.13, google-genai).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

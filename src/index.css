@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0b0809;
+    color: #f6f2ed;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 244, 240, 0.2) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 244, 240, 0.2);
+    border-radius: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ultron-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes panda-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes panda-halo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes panda-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+
+.ultron-ring-active {
+  transform-origin: center;
+  animation: ultron-spin-slow 3.8s linear infinite;
+}
+
+.panda-bob-calm {
+  transform-origin: center;
+  animation: panda-bob 4.2s ease-in-out infinite;
+}
+
+.panda-bob-active {
+  transform-origin: center;
+  animation: panda-bob 1.2s ease-in-out infinite;
+}
+
+.panda-halo-calm {
+  transform-origin: center;
+  animation: panda-halo 4s ease-in-out infinite;
+}
+
+.panda-halo-fast {
+  transform-origin: center;
+  animation: panda-halo 1.1s ease-in-out infinite;
+}
+
+.panda-blink {
+  transform-origin: 56px 58.5px;
+  animation: panda-blink 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ultron-ring-active,
+  .panda-bob-calm,
+  .panda-bob-active,
+  .panda-halo-calm,
+  .panda-halo-fast,
+  .panda-blink {
+    animation: none;
+  }
+}
